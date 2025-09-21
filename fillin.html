@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complete Your Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 30px;
+    }
+
+    .form-container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #5E2C04;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #5E2C04;
+    }
+
+    .required {
+      color: red;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #5E2C04;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 5px;
+    }
+
+    .radio-group label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button {
+      background: #5E2C04;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #402105;
+    }
+
+    .education-section {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .education-section.active {
+      display: block;
+    }
+
+    /* Updated Profile Picture Upload Styles */
+    .profile-picture-container {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 10px;
+    }
+
+    .profile-preview {
+      width: 150px;
+      height: 150px;
+      border: 3px solid #5E2C04;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f9f9f9;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .profile-preview:hover {
+      border-color: #4A2203;
+      background: #f0f0f0;
+    }
+
+    .profile-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .profile-preview .upload-content {
+      text-align: center;
+      color: #5E2C04;
+      padding: 20px;
+    }
+
+    .profile-preview .upload-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .profile-preview .upload-text {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .profile-preview .file-info {
+      font-size: 10px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .profile-preview input[type="file"] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+    }
+
+    /* Camera icon overlay */
+    .camera-overlay {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 35px;
+      height: 35px;
+      background: #5E2C04;
+      border: 3px solid white;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .camera-overlay.show {
+      display: flex;
+    }
+
+    /* Resume upload styling */
+    .file-upload-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .resume-upload {
+      border: 2px dashed #5E2C04;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+      background: #f9f9f9;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .resume-upload:hover {
+      background: #f0f0f0;
+      border-color: #4A2203;
+    }
+
+    .resume-upload.has-file {
+      background: #e8f5e8;
+      border-color: #28a745;
+    }
+
+    .upload-icon {
+      font-size: 24px;
+      color: #5E2C04;
+      margin-bottom: 10px;
+    }
+
+    .upload-text {
+      color: #5E2C04;
+      font-weight: 500;
+    }
+
+    .file-name {
+      margin-top: 10px;
+      padding: 8px;
+      background: white;
+      border-radius: 4px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .radio-group {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Complete Your Profile</h2>
+    <form onsubmit="submitProfile(event)">
+
+      <!-- Profile Picture Upload -->
+      <div class="form-group">
+        <label for="profilePic">Profile Picture</label>
+        <div class="profile-picture-container">
+          <div class="profile-preview" id="profilePreview" onclick="document.getElementById('profilePic').click()">
+            <div class="upload-content">
+              <span class="upload-icon">📷</span>
+              <div class="upload-text">Choose Photo</div>
+              <div class="file-info">JPG, PNG or GIF<br>(max 2MB)</div>
+            </div>
+            <input type="file" id="profilePic" accept="image/*" onchange="previewImage(this)">
+            <div class="camera-overlay" id="cameraOverlay">
+              📷
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Name & Age -->
+      <div class="form-group">
+        <label for="name">Full Name <span class="required">*</span></label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" placeholder="Enter your age">
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="form-group">
+        <label>Educational Qualification <span class="required">*</span></label>
+        <select id="education" onchange="showEducation()" required>
+          <option value="">--Select--</option>
+          <option value="10th">10th</option>
+          <option value="+2">+2</option>
+          <option value="Diploma">Diploma</option>
+          <option value="Bachelors">Bachelor's Degree</option>
+          <option value="UG">Under Graduate</option>
+          <option value="PG">Doing Graduation</option>
+        </select>
+        <div id="eduDetails" class="education-section">
+          <textarea placeholder="Provide details about selected qualification"></textarea>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="form-group">
+        <label for="skills">Skills</label>
+        <input type="text" id="skills" placeholder="Enter your skills (comma separated)">
+      </div>
+
+      <!-- Languages -->
+      <div class="form-group">
+        <label for="languages">Languages Known</label>
+        <input type="text" id="languages" placeholder="Enter languages you know">
+      </div>
+
+      <!-- Location Preference -->
+      <div class="form-group">
+        <label for="location">Preferred Work Location <span class="required">*</span></label>
+        <input type="text" id="location" placeholder="Enter preferred location" required>
+      </div>
+
+      <!-- Portfolio Links -->
+      <div class="form-group">
+        <label for="portfolio">Portfolio/GitHub Links</label>
+        <input type="url" id="portfolio" placeholder="Paste your portfolio or GitHub link">
+      </div>
+
+      <!-- Resume Upload -->
+      <div class="form-group">
+        <label for="resume">Upload Resume <span class="required">*</span></label>
+        <div class="resume-upload" id="resumeUpload" onclick="document.getElementById('resume').click()">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text">Click to upload your resume</div>
+          <div class="file-info">PDF, DOC, DOCX (max 5MB)</div>
+          <div class="file-name" id="resumeFileName" style="display: none;"></div>
+        </div>
+        <input type="file" id="resume" accept=".pdf,.doc,.docx" onchange="handleResumeUpload(this)" style="display: none;" required>
+      </div>
+
+      <!-- Job Preference -->
+      <div class="form-group">
+        <label>Job Preference</label>
+        <div class="radio-group">
+          <label><input type="radio" name="jobpref" value="Skill Based"> Skill Based</label>
+          <label><input type="radio" name="jobpref" value="Qualification Based"> Qualification Based</label>
+        </div>
+      </div>
+
+      <!-- Shift -->
+      <div class="form-group">
+        <label>Preferred Shift</label>
+        <div class="radio-group">
+          <label><input type="radio" name="shift" value="Morning"> Morning</label>
+          <label><input type="radio" name="shift" value="Evening"> Evening</label>
+          <label><input type="radio" name="shift" value="Night"> Night</label>
+        </div>
+      </div>
+
+      <!-- Job Type -->
+      <div class="form-group">
+        <label>Job Type <span class="required">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="jobtype" value="Full Time" required> Full Time</label>
+          <label><input type="radio" name="jobtype" value="Part Time" required> Part Time</label>
+          <label><input type="radio" name="jobtype" value="Internship" required> Internship</label>
+          <label><input type="radio" name="jobtype" value="Freelance" required> Freelance</label>
+        </div>
+      </div>
+
+      <!-- Job Category -->
+      <div class="form-group">
+        <label for="category">Job Category <span class="required">*</span></label>
+        <select id="category" required>
+          <option value="">--Select--</option>
+          <option value="IT">IT</option>
+          <option value="Finance">Finance</option>
+          <option value="Design">Design</option>
+          <option value="Hotel">Hotel</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Sales">Sales</option>
+          <option value="Healthcare">Healthcare</option>
+          <option value="Education">Education</option>
+        </select>
+      </div>
+
+      <!-- Expected Salary -->
+      <div class="form-group">
+        <label for="salary">Expected Salary Range</label>
+        <input type="text" id="salary" placeholder="e.g. 20000 - 40000">
+      </div>
+
+      <!-- Submit -->
+      <div class="form-group" style="text-align:center;">
+        <button type="submit">Complete Profile</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function showEducation() {
+      const edu = document.getElementById("education").value;
+      const section = document.getElementById("eduDetails");
+      if (edu !== "") {
+        section.classList.add("active");
+      } else {
+        section.classList.remove("active");
+      }
+    }
+
+    function previewImage(input) {
+      const preview = document.getElementById('profilePreview');
+      const cameraOverlay = document.getElementById('cameraOverlay');
+      
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        
+        // Check file size (max 2MB)
+        if (file.size > 2 * 1024 * 1024) {
+          alert('File size should be less than 2MB');
+          input.value = '';
+          return;
+        }
+        
+        // Check file type
+        if (!file.type.startsWith('image/')) {
+          alert('Please select a valid image file');
+          input.value = '';
+          return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.innerHTML = `
+            <img src="${e.target.result}" alt="Profile Picture">
+            <input type="file" id="profilePic" accept="image/*" onchange="previewImage(this)">
+            <div class="camera-overlay show" id="cameraOverlay">📷</div>
+          `;
+          
+          // Re-attach the event listener to the new input element
+          const newInput = preview.querySelector('input[type="file"]');
+          newInput.addEventListener('change', function() {
+            previewImage(this);
+          });
+        };
+        reader.readAsDataURL(file);
+      } else {
+        preview.innerHTML = `
+          <div class="upload-content">
+            <span class="upload-icon">📷</span>
+            <div class="upload-text">Choose Photo</div>
+            <div class="file-info">JPG, PNG or GIF<br>(max 2MB)</div>
+          </div>
+          <input type="file" id="profilePic" accept="image/*" onchange="previewImage(this)">
+          <div class="camera-overlay" id="cameraOverlay">📷</div>
+        `;
+        cameraOverlay.classList.remove('show');
+      }
+    }
+
+    function handleResumeUpload(input) {
+      const uploadContainer = document.getElementById('resumeUpload');
+      const fileNameDiv = document.getElementById('resumeFileName');
+      
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        
+        // Check file size (max 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+          alert('File size should be less than 5MB');
+          input.value = '';
+          return;
+        }
+        
+        // Check file type
+        const allowedTypes = ['.pdf', '.doc', '.docx'];
+        const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
+        
+        if (!allowedTypes.includes(fileExtension)) {
+          alert('Please select a PDF, DOC, or DOCX file');
+          input.value = '';
+          return;
+        }
+        
+        // Update UI
+        uploadContainer.classList.add('has-file');
+        fileNameDiv.textContent = `Selected: ${file.name}`;
+        fileNameDiv.style.display = 'block';
+        
+        // Update upload text
+        uploadContainer.querySelector('.upload-text').textContent = 'Resume uploaded successfully';
+        uploadContainer.querySelector('.upload-icon').textContent = '✓';
+      } else {
+        // Reset UI
+        uploadContainer.classList.remove('has-file');
+        fileNameDiv.style.display = 'none';
+        uploadContainer.querySelector('.upload-text').textContent = 'Click to upload your resume';
+        uploadContainer.querySelector('.upload-icon').textContent = '📄';
+      }
+    }
+
+    function submitProfile(event) {
+      event.preventDefault();
+      
+      // Get form data
+      const formData = new FormData();
+      
+      // Basic information
+      const name = document.getElementById('name').value;
+      const age = document.getElementById('age').value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value;
+      const education = document.getElementById('education').value;
+      const eduDetails = document.querySelector('#eduDetails textarea').value;
+      const skills = document.getElementById('skills').value;
+      const languages = document.getElementById('languages').value;
+      const location = document.getElementById('location').value;
+      const portfolio = document.getElementById('portfolio').value;
+      const jobPref = document.querySelector('input[name="jobpref"]:checked')?.value;
+      const shift = document.querySelector('input[name="shift"]:checked')?.value;
+      const jobType = document.querySelector('input[name="jobtype"]:checked')?.value;
+      const category = document.getElementById('category').value;
+      const salary = document.getElementById('salary').value;
+      
+      // Files
+      const profilePic = document.getElementById('profilePic').files[0];
+      const resume = document.getElementById('resume').files[0];
+      
+      // Validation for required fields
+      if (!name || !location || !education || !jobType || !category || !resume) {
+        alert('Please fill all required fields marked with *');
+        return;
+      }
+      
+      // Store profile data
+      const profileData = {
+        name,
+        age,
+        gender: gender || '',
+        education,
+        eduDetails,
+        skills,
+        languages,
+        location,
+        portfolio,
+        jobPref: jobPref || '',
+        shift: shift || '',
+        jobType,
+        category,
+        salary
+      };
+      
+      // Store profile completion status
+      localStorage.setItem('profileCompleted', 'true');
+      localStorage.setItem('profileData', JSON.stringify(profileData));
+      localStorage.setItem('userName', name);
+      localStorage.setItem('userLocation', location);
+      
+      console.log('Profile Data Submitted:');
+      console.log(profileData);
+      
+      // Show success message
+      alert('Profile completed successfully!\n\nYour information has been saved and you can now search for job opportunities.');
+      
+      // Redirect to job search page
+      window.location.href = 'search.html';
+    }
+
+    // Initialize form
+    document.addEventListener('DOMContentLoaded', function() {
+      // Focus on name field
+      document.getElementById('name').focus();
+      
+      // Load user contact from localStorage if available
+      const userContact = localStorage.getItem('userContact');
+      if (userContact) {
+        console.log('User contact loaded:', userContact);
+      }
+      
+      // Add change handlers for real-time validation
+      const requiredFields = ['name', 'location', 'education', 'category'];
+      requiredFields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (field) {
+          field.addEventListener('blur', function() {
+            if (!this.value.trim()) {
+              this.style.borderColor = '#dc3545';
+            } else {
+              this.style.borderColor = '#5E2C04';
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
