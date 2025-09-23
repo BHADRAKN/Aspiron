@@ -14,7 +14,10 @@ public class Job {
     private String requirements;
     private Timestamp createdAt;
 
-    // Constructor
+    // No-arg constructor
+    public Job() {}
+
+    // Full constructor
     public Job(int id, int employerId, String title, String description, String jobType,
                String salary, String location, String shift, String requirements, Timestamp createdAt) {
         this.id = id;
@@ -27,6 +30,12 @@ public class Job {
         this.shift = shift;
         this.requirements = requirements;
         this.createdAt = createdAt;
+    }
+
+    // Constructor without id and createdAt (for new jobs)
+    public Job(int employerId, String title, String description, String jobType,
+               String salary, String location, String shift, String requirements) {
+        this(0, employerId, title, description, jobType, salary, location, shift, requirements, null);
     }
 
     // Getters and Setters
