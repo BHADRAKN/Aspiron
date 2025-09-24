@@ -31,12 +31,15 @@
       display: flex;
       align-items: center;
       gap: 20px;
+      flex: 1;
     }
 
     .logo {
-      font-size: 24px;
+      font-size: 36px;
       font-weight: bold;
       color: #5E2C04;
+      flex: 1;
+      text-align: center;
     }
 
     .profile-section {
@@ -378,6 +381,10 @@
         justify-content: space-between;
       }
 
+      .logo {
+        font-size: 28px;
+      }
+
       .main-content {
         padding: 20px 15px;
       }
@@ -412,42 +419,32 @@
 </head>
 <body>
   <div class="header">
-    <div class="header-left">
-      <div class="logo">Aspiron</div>
-      <div class="profile-section">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%23f9f9f9' stroke='%235E2C04' stroke-width='3'/%3E%3Ctext x='30' y='35' text-anchor='middle' fill='%235E2C04' font-size='12'%3EPhoto%3C/text%3E%3C/svg%3E" alt="Profile" class="profile-pic" id="userProfilePic">
-        <div class="profile-info">
-          <h3 id="userName">John Doe</h3>
-          <p id="userLocation">Kerala, India</p>
-        </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%23f9f9f9' stroke='%235E2C04' stroke-width='3'/%3E%3Ctext x='30' y='35' text-anchor='middle' fill='%235E2C04' font-size='12'%3EPhoto%3C/text%3E%3C/svg%3E" alt="Profile" class="profile-pic" id="userProfilePic">
+      <div class="profile-info" style="text-align:left;">
+        <h3 id="userName" style="margin-bottom:2px;">John Doe</h3>
+        <p id="userLocation" style="margin:0;font-size:13px;color:#666;">Kerala, India</p>
       </div>
     </div>
-
-    <div style="display: flex; align-items: center; gap: 15px;">
-      <div class="notification-section">
-        <button class="notification-btn" onclick="toggleNotifications()">
-          🔔
-          <span class="notification-badge" id="notificationBadge">3</span>
+    <div class="logo">Aspiron</div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 70px;">
+      <div class="notification-section" style="position:relative;">
+        <button class="notification-btn" onclick="toggleNotifications()" aria-label="Notifications" style="padding:6px;">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z" stroke="#5E2C04" stroke-width="2" fill="none"/></svg>
+          <span class="notification-badge" id="notificationBadge" style="right:0;top:0;width:16px;height:16px;font-size:10px;">3</span>
         </button>
-        <div class="notification-dropdown" id="notificationDropdown">
-          <div class="notification-header">
-            Application Status
+        <div class="notification-dropdown" id="notificationDropdown" style="min-width:160px;left:auto;right:0;">
+          <div class="notification-header" style="font-weight:600;font-size:13px;padding:8px 12px;">Notifications</div>
+          <div class="notification-item" style="border:none;padding:7px 12px;font-size:12px;">
+            <span style="color:#28a745;font-weight:500;">2 accepted</span>
           </div>
-          <div class="notification-item">
-            <div class="notification-status status-accepted">
-              <span>✅ Accepted</span>
-            </div>
-            <div class="status-count" id="acceptedCount">2</div>
-          </div>
-          <div class="notification-item">
-            <div class="notification-status status-rejected">
-              <span>❌ Rejected</span>
-            </div>
-            <div class="status-count" id="rejectedCount">1</div>
+          <div class="notification-item" style="border:none;padding:7px 12px;font-size:12px;">
+            <span style="color:#dc3545;font-weight:500;">1 rejected</span>
           </div>
         </div>
       </div>
-      <button class="logout-btn" onclick="logout()">Logout</button>
+      <button class="logout-btn" onclick="logout()" style="padding:6px 12px;font-size:12px;width:70px;">Logout</button>
+  <button class="logout-btn" style="padding:6px 12px;font-size:12px;width:70px;background:#5E2C04;" onclick="window.location.href='fillin.html'">Edit</button>
     </div>
   </div>
 
@@ -461,6 +458,22 @@
       <div class="filters-section">
         <div class="filters-title">Filter Options</div>
         <div class="filters-grid">
+          <div class="filter-group">
+            <label for="timeSlotFilter">Time Slot</label>
+            <select id="timeSlotFilter" onchange="applyFilters()">
+              <option value="">All Time Slots</option>
+              <option value="6:00-9:00 AM">6:00-9:00 AM</option>
+              <option value="8:00-9:00 AM">8:00-9:00 AM</option>
+              <option value="8:00-12:00 AM">8:00-12:00 AM</option>
+              <option value="12:00-3:00 PM">12:00-3:00 PM</option>
+              <option value="4:30-7:00 PM">4:30-7:00 PM</option>
+              <option value="7:00-10:00 PM">7:00-10:00 PM</option>
+              <option value="6:00-9:00 PM">6:00-9:00 PM</option>
+              <option value="8:00-9:00 PM">8:00-9:00 PM</option>
+              <option value="8:00-12:00 PM">8:00-12:00 PM</option>
+            </select>
+          </div>
+
           <div class="filter-group">
             <label for="locationFilter">Location</label>
             <select id="locationFilter" onchange="applyFilters()">
@@ -730,6 +743,7 @@
 
     function clearAllFilters() {
       document.getElementById('searchInput').value = '';
+      document.getElementById('timeSlotFilter').value = '';
       document.getElementById('locationFilter').value = '';
       document.getElementById('jobTypeFilter').value = '';
       document.getElementById('categoryFilter').value = '';
@@ -804,11 +818,8 @@
         saveAppliedJobs();
         
         // Update notification count
-        const currentAccepted = parseInt(document.getElementById('acceptedCount').textContent);
-        const currentRejected = parseInt(document.getElementById('rejectedCount').textContent);
-        const newTotal = currentAccepted + currentRejected + 1;
-        
-        document.getElementById('notificationBadge').textContent = newTotal;
+        const currentBadgeCount = parseInt(document.getElementById('notificationBadge').textContent);
+        document.getElementById('notificationBadge').textContent = currentBadgeCount + 1;
         
         alert(`Application submitted successfully for ${job.title}!\n\nYou will be notified about the status of your application.`);
         
@@ -816,20 +827,6 @@
         displayJobs(filteredJobs);
       }
     }
-
-    // Update notification counts
-    function updateNotificationCounts() {
-      const acceptedCount = 2;
-      const rejectedCount = 1;
-      const totalCount = acceptedCount + rejectedCount;
-      
-      document.getElementById('acceptedCount').textContent = acceptedCount;
-      document.getElementById('rejectedCount').textContent = rejectedCount;
-      document.getElementById('notificationBadge').textContent = totalCount;
-    }
-
-    // Initialize notifications
-    updateNotificationCounts();
 
     // Handle Enter key in search
     document.getElementById('searchInput').addEventListener('keypress', function(e) {

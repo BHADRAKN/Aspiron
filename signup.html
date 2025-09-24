@@ -291,19 +291,6 @@
         <div class="form-container">
             <!-- Signup Form -->
             <div id="signupForm">
-                <div class="user-type">
-                    <h3>Account Type:</h3>
-                    <div class="radio-group">
-                        <div class="radio-option">
-                            <input type="radio" id="jobseeker" name="userType" value="jobseeker" checked>
-                            <label for="jobseeker">Job Seeker</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" id="employer" name="userType" value="employer">
-                            <label for="employer">Employer</label>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="form-group">
                     <input type="text" id="emailPhone" placeholder="Email or Phone Number" required>
@@ -447,8 +434,6 @@
             const emailPhone = document.getElementById('emailPhone').value.trim();
             const password = document.getElementById('password').value;
             const confirmPassword = document.getElementById('confirmPassword').value;
-            const userType = document.querySelector('input[name="userType"]:checked').value;
-            
             let isValid = true;
 
             // Validate email/phone
@@ -480,8 +465,7 @@
 
             if (isValid) {
                 // Store user data for OTP verification
-                currentUserData = { emailPhone, password, userType };
-                
+                currentUserData = { emailPhone, password };
                 // Show OTP verification
                 showOTPVerification(emailPhone);
                 console.log('Signup data:', currentUserData);
@@ -524,21 +508,12 @@
                 document.getElementById('otpSuccess').textContent = 'Account verified successfully!';
                 document.getElementById('otpSuccess').style.display = 'block';
                 hideError('otpError');
-                
                 // Store user data
-                localStorage.setItem('userType', currentUserData.userType);
                 localStorage.setItem('userContact', currentUserData.emailPhone);
-                
                 setTimeout(() => {
                     alert('Account created successfully!\nWelcome to Aspiron!');
-                    // Redirect based on user type
-                    if (currentUserData.userType === 'employer') {
-                        window.location.href = 'employer.html';
-                    } else {
-                        window.location.href = 'fillin.html';
-                    }
+                    window.location.href = 'fillin.html';
                 }, 2000);
-                
                 console.log('Account verified:', currentUserData);
             } else {
                 showError('otpError', 'Invalid OTP. Please try again.');

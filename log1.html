@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspiron - Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #5E2C04;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            max-width: 450px;
+            width: 100%;
+            animation: slideUp 0.5s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .header {
+            background: #5E2C04;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .tagline {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .form-container { padding: 40px 30px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        .input-container { position: relative; }
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #5E2C04;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(94, 44, 4, 0.1);
+        }
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        .login-btn {
+            width: 100%;
+            background: #5E2C04;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .login-btn:hover {
+            background: #4A2203;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(94, 44, 4, 0.3);
+        }
+        .signup-link {
+            text-align: center;
+            color: #6c757d;
+        }
+        .signup-link a {
+            color: #5E2C04;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .signup-link a:hover { text-decoration: underline; }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .success-message {
+            color: #28a745;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        @media (max-width: 480px) {
+            .login-container { margin: 10px; }
+            .form-container { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="header">
+            <div class="logo">Aspiron</div>
+            <div class="tagline">Your Career Journey Starts Here</div>
+        </div>
+        <div class="form-container">
+            <!-- Login Form -->
+            <div id="loginForm">
+                <div class="form-group">
+                    <label for="emailPhone">Email or Phone Number</label>
+                    <input type="text" id="emailPhone" placeholder="Enter your email or phone number" required>
+                    <div class="error-message" id="emailPhoneError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-container">
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+                    </div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                </div>
+                <button type="button" class="login-btn" onclick="handleLogin()">Login</button>
+                <div class="signup-link">
+                    Don't have an account? <a href="signup.html">Sign up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = passwordInput.nextElementSibling;
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+        // Forgot password handler
+        function showForgotPassword() {
+            alert('Forgot Password functionality will redirect to password reset page.\n\nIn a real application, this would:\n1. Ask for email/phone number\n2. Send reset link/OTP\n3. Allow password reset');
+        }
+        // Validation functions
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        function validatePhone(phone) {
+            const phoneRegex = /^[+]?[\d\s\-\(\)]{10,}$/;
+            return phoneRegex.test(phone.replace(/\s/g, ''));
+        }
+        function validateEmailOrPhone(input) {
+            return validateEmail(input) || validatePhone(input);
+        }
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+        // Error handling
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+        function hideError(elementId) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.style.display = 'none';
+        }
+        function clearErrors() {
+            const errorElements = document.querySelectorAll('.error-message, .success-message');
+            errorElements.forEach(element => {
+                element.style.display = 'none';
+            });
+        }
+        // Login handler
+        function handleLogin() {
+            clearErrors();
+            const emailPhone = document.getElementById('emailPhone').value.trim();
+            const password = document.getElementById('password').value;
+            let isValid = true;
+            if (!emailPhone) {
+                showError('emailPhoneError', 'Email or phone number is required');
+                isValid = false;
+            } else if (!validateEmailOrPhone(emailPhone)) {
+                showError('emailPhoneError', 'Please enter a valid email or phone number');
+                isValid = false;
+            }
+            if (!password) {
+                showError('passwordError', 'Password is required');
+                isValid = false;
+            } else if (!validatePassword(password)) {
+                showError('passwordError', 'Password must be at least 8 characters long');
+                isValid = false;
+            }
+            if (isValid) {
+                localStorage.setItem('userContact', emailPhone);
+                // Redirect to search.html after login
+                window.location.href = 'search.html';
+            }
+        }
+        // Enter key support
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('emailPhone').focus();
+            document.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
