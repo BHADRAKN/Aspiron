@@ -1,36 +1,52 @@
 package model;
 
+import java.sql.Timestamp;
+
 public class User {
     private int id;
     private String name;
     private String email;
     private String password;
     private String role;
-    private java.sql.Timestamp createdAt;
+    private Timestamp created_at; // changed to match DB column
 
     // Constructor
-    public User(int id, String name, String email, String password, String role, java.sql.Timestamp createdAt) {
+    public User(int id, String name, String email, String password, String role, Timestamp created_at) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.password = password;
         this.role = role;
-        this.createdAt = createdAt;
+        this.created_at = created_at;
     }
 
-    // Getters
+    // Getters and Setters
     public int getId() { return id; }
-    public String getName() { return name; }
-    public String getEmail() { return email; }
-    public String getPassword() { return password; }
-    public String getRole() { return role; }
-    public java.sql.Timestamp getCreatedAt() { return createdAt; }
-
-    // Setters
     public void setId(int id) { this.id = id; }
+
+    public String getName() { return name; }
     public void setName(String name) { this.name = name; }
+
+    public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+
+    public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
+
+    public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
-    public void setCreatedAt(java.sql.Timestamp createdAt) { this.createdAt = createdAt; }
+
+    public Timestamp getCreated_at() { return created_at; }
+    public void setCreated_at(Timestamp created_at) { this.created_at = created_at; }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", role='" + role + '\'' +
+                ", created_at=" + created_at +
+                '}';
+    }
 }

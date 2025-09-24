@@ -12,10 +12,16 @@ public class DBConnection {
     public static Connection getConnection() {
         Connection connection = null;
         try {
+            // Force load the MySQL driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Attempt connection
             connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            System.out.println("✅ Database Connected Successfully!");
+            System.out.println("Database Connected Successfully!");
+        } catch (ClassNotFoundException e) {
+            System.out.println("MySQL Driver class not found!");
         } catch (SQLException e) {
-            System.out.println("❌ Connection Failed: " + e.getMessage());
+            System.out.println("Connection Failed: " + e.getMessage());
         }
         return connection;
     }
@@ -23,9 +29,9 @@ public class DBConnection {
     public static void main(String[] args) {
         Connection conn = getConnection();
         if (conn != null) {
-            System.out.println("✅ Connection test passed.");
+            System.out.println("Connection test passed.");
         } else {
-            System.out.println("❌ Connection test failed.");
+            System.out.println("Connection test failed.");
         }
     }
 }
