@@ -1,0 +1,14 @@
+model\JobSeekerProfile.class
+dao\JobDAO.class
+model\EmployerProfile.class
+controller\UserController.class
+dao\JobSeekerProfileDAO.class
+dao\EmployerProfileDAO.class
+model\Application.class
+test\TestUserDAO.class
+test\DbConnTest.class
+dao\UserDAO.class
+dao\ApplicationDAO.class
+model\Job.class
+db\DBConnection.class
+model\User.class
